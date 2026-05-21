@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Thư Viện - Sách</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>LibraryAdmin</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="/"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li class="nav-item active"><a href="/sach.html"><i class="fa-solid fa-book"></i> Quản lý Sách</a></li>
+            <li class="nav-item"><a href="/thanhvien.html"><i class="fa-solid fa-users"></i> Thành Viên</a></li>
+            <li class="nav-item"><a href="/muontra.html"><i class="fa-solid fa-hand-holding-hand"></i> Mượn/Trả Sách</a></li>
+            <li class="nav-item"><a href="/phat.html"><i class="fa-solid fa-file-invoice-dollar"></i> Phiếu Phạt</a></li>
+            <li class="nav-item" id="menu-nhanvien" style="display:none"><a href="/nhanvien.html"><i class="fa-solid fa-user-tie"></i> Nhân Viên</a></li>
+            <li class="nav-item"><a href="#" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Đăng Xuất</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Quản Lý Sách</h1>
+            <div id="userInfo" style="font-weight: 500;"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Danh sách cuốn sách</h2>
+                <button class="btn btn-primary" onclick="openSachModal()"><i class="fa-solid fa-plus"></i> Thêm Sách</button>
+            </div>
+            <div style="padding: 12px 20px;">
+                <div style="position:relative;">
+                    <i class="fa-solid fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+                    <input type="text" id="searchSachTable" placeholder="Tìm theo tên sách, tác giả, nhà xuất bản..." style="padding-left:36px;width:100%;box-sizing:border-box;">
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Sách</th>
+                        <th>Tác Giả</th>
+                        <th>Nhà Xuất Bản</th>
+                        <th>Năm XB</th>
+                        <th>Thể Loại</th>
+                        <th>Số lượng</th>
+                        <th>Còn lại</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="sach-table-body">
+                    <!-- Dữ liệu sẽ được load qua JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="sachModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Thêm Sách Mới</h2>
+                <button class="close-btn" onclick="closeModal('sachModal')">&times;</button>
+            </div>
+            <form id="sachForm">
+                <input type="hidden" id="sachId">
+                <div class="form-group">
+                    <label>Tên Sách</label>
+                    <input type="text" id="tenSach" required>
+                </div>
+                <div class="form-group">
+                    <label>Tác Giả</label>
+                    <input type="text" id="tacGia" required>
+                </div>
+                <div class="form-group">
+                    <label>Nhà Xuất Bản</label>
+                    <input type="text" id="nhaXuatBan">
+                </div>
+                <div class="form-group">
+                    <label>Năm Xuất Bản</label>
+                    <input type="number" id="namXuatBan">
+                </div>
+                <div class="form-group">
+                    <label>Thể Loại</label>
+                    <select id="theLoai" required>
+                        <!-- Thể loại sẽ load động -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Số Lượng</label>
+                    <input type="number" id="soLuong" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Giá Trị (VNĐ)</label>
+                    <input type="number" id="giaTri">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" style="background:#e9ecef" onclick="closeModal('sachModal')">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Sách</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadTheLoai();
+            loadSach();
+        });
+    </script>
+</body>
+</html>

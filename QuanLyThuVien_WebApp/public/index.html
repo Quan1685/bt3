@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Thư Viện - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>LibraryAdmin</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item active"><a href="/"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="/sach.html"><i class="fa-solid fa-book"></i> Quản lý Sách</a></li>
+            <li class="nav-item"><a href="/thanhvien.html"><i class="fa-solid fa-users"></i> Thành Viên</a></li>
+            <li class="nav-item"><a href="/muontra.html"><i class="fa-solid fa-hand-holding-hand"></i> Mượn/Trả Sách</a></li>
+            <li class="nav-item"><a href="/phat.html"><i class="fa-solid fa-file-invoice-dollar"></i> Phiếu Phạt</a></li>
+            <li class="nav-item" id="menu-nhanvien" style="display:none"><a href="/nhanvien.html"><i class="fa-solid fa-user-tie"></i> Nhân Viên</a></li>
+            <li class="nav-item"><a href="#" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Đăng Xuất</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Tổng Quan Thư Viện</h1>
+            <div id="userInfo" style="font-weight: 500;"></div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Tổng số Sách</h3>
+                <div class="value" id="stat-sach">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>Thành Viên</h3>
+                <div class="value" id="stat-thanhvien">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>Sách Đang Mượn</h3>
+                <div class="value" id="stat-dangmuon">...</div>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+            <!-- Sách đang mượn quá hạn hoặc sắp đến hạn -->
+            <div class="card" style="margin-top:0">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-clock" style="color:var(--danger)"></i> Sách Sắp / Quá Hạn Trả</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thành Viên</th>
+                            <th>Tên Sách</th>
+                            <th>Hạn Trả</th>
+                            <th>Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dash-quahan-body">
+                        <tr><td colspan="4" style="text-align:center;color:var(--text-muted)">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Top sách có số lượng còn lại ít nhất -->
+            <div class="card" style="margin-top:0">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning,#f59e0b)"></i> Sách Còn Ít Nhất</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tên Sách</th>
+                            <th>Tác Giả</th>
+                            <th>Tổng</th>
+                            <th>Còn Lại</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dash-sachit-body">
+                        <tr><td colspan="4" style="text-align:center;color:var(--text-muted)">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadDashboardStats();
+        });
+    </script>
+</body>
+</html>

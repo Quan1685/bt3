@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Thư Viện - Phiếu Phạt</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>LibraryAdmin</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="/"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="/sach.html"><i class="fa-solid fa-book"></i> Quản lý Sách</a></li>
+            <li class="nav-item"><a href="/thanhvien.html"><i class="fa-solid fa-users"></i> Thành Viên</a></li>
+            <li class="nav-item"><a href="/muontra.html"><i class="fa-solid fa-hand-holding-hand"></i> Mượn/Trả Sách</a></li>
+            <li class="nav-item active"><a href="/phat.html"><i class="fa-solid fa-file-invoice-dollar"></i> Phiếu Phạt</a></li>
+            <li class="nav-item" id="menu-nhanvien" style="display:none"><a href="/nhanvien.html"><i class="fa-solid fa-user-tie"></i> Nhân Viên</a></li>
+            <li class="nav-item"><a href="#" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Đăng Xuất</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Danh Sách Phiếu Phạt</h1>
+            <div id="userInfo" style="font-weight: 500;"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Tất cả phiếu phạt</h2>
+            </div>
+            <div style="padding: 12px 20px;">
+                <div style="position:relative;">
+                    <i class="fa-solid fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+                    <input type="text" id="searchPhatTable" placeholder="Tìm theo tên thành viên, tên sách, lý do..." style="padding-left:36px;width:100%;box-sizing:border-box;">
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã Phạt</th>
+                        <th>Mã Mượn</th>
+                        <th>Thành Viên</th>
+                        <th>Tiền Phạt</th>
+                        <th>Lý Do</th>
+                        <th>Ngày Lập</th>
+                        <th>Trạng Thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="phat-table-body">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadPhat();
+        });
+    </script>
+</body>
+</html>
